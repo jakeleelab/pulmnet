@@ -18,6 +18,9 @@ De-identified genomic and basic clinical data behind the figures. IDs are study 
 | `EIF1AX` ... `U2AF1` | Alterations, separated by `;` (`Amp`: amplification, `Del`: deep deletion, `sv`: rearrangement, `upstrea_reg`: promoter/5' region) |
 | `LOH_ARID1A`, `LOH_MEN1`, `LOH_ATM` | Loss of heterozygosity (minor copy number 0) |
 | `otp` ... `sez6` | IHC H-score (0-300), highest value per patient |
+| `os_month`, `os_event2` | Overall survival in months; death from any cause (1) or censored (0) |
+| `dss_event` | Death from carcinoid (1); used with `os_month` for carcinoid-specific survival |
+| `rfs_month`, `recurrence` | Recurrence-free survival in months; recurrence (1) or censored (0). Empty where recurrence-free survival was not assessed |
 
 ## `net_alterations.csv` (1,045 patients, three primary sites)
 
@@ -34,4 +37,5 @@ GRCh37/hg19 chromosome coordinates, cytobands and positions of the labelled gene
 ## Notes
 
 - **Germline variants are not distinguished from somatic variants.** A small number of pathogenic germline variants, shown as a separate category in the paper, are listed here by their variant class (missense, frameshift, etc.) as if somatic. Counts of altered patients are unaffected. Do not use these tables to infer somatic or germline origin. `mutation` means that the variant class was not recorded.
-- Survival, recurrence, treatment history, sample-level copy-number files and probe- or SNP-level data are not distributed.
+- Survival times are the values in Supplementary Table 1 of the paper, rounded to 0.1 month. Statistics can therefore differ slightly from the paper, which used unrounded times.
+- Treatment history, dates, sample-level copy-number files and probe- or SNP-level data are not distributed.

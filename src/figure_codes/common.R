@@ -4,7 +4,7 @@ data_dir <- "../../data"
 out_dir <- "output"
 dir.create(out_dir, showWarnings = FALSE)
 
-# Inputs that are not distributed (survival, copy-number segments/probes). Panels that need them are skipped when absent.
+# Inputs that are not distributed (copy-number segments/probes, atypical SCLC cases). Panels that need them are skipped when absent.
 protected_dir <- Sys.getenv("PULMNET_PROTECTED")
 has_protected <- function(...) {
   files <- c(...)
@@ -100,9 +100,3 @@ ca$risk_group[ca$gen_group %in% c("1_chromothripsis", "2_kras_nf1")] <- "2_high_
 
 ca$minimal_risk <- "0_other"
 ca$minimal_risk[ca$gen_group %in% c("0_silent", "5_arid1a_only") & !is.na(ca$KI67SURG) & ca$KI67SURG < 3] <- "1_minimal"
-
-# Survival columns (os_month, os_event2, dss_event, rfs_month, recurrence) are added only where the protected file exists
-if (protected_dir != "" && file.exists(file.path(protected_dir, "survival.csv"))) {
-  sv <- read_protected("survival.csv")
-  ca <- cbind(ca, sv[match(ca$PATIENT_ID, sv$study_id), -1])
-}

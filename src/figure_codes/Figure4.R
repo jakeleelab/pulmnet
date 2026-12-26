@@ -9,35 +9,33 @@ suppressPackageStartupMessages({
 })
 
 ## ---- Figure 4B: overall survival
-if (has_protected("survival.csv")) {
-  # Overall survival by gen_group, truncated at 10 years (120 months); number at risk every 24 months
-  # Log-rank p is from the full follow-up (same test as the untruncated plot); only the display is cut at 120 months.
-  km_dat <- ca
-  km_fit <- survfit(Surv(os_month, os_event2) ~ gen_group, data = km_dat)
-  tp10 <- seq(0, 120, by = 24)
-  groups <- levels(as.factor(km_dat$gen_group))
-  nr10 <- t(sapply(groups, function(grp) summary(survfit(Surv(os_month, os_event2) ~ 1, data = subset(km_dat, gen_group == grp)), times = tp10, extend = TRUE)$n.risk))
-  colnames(nr10) <- tp10
-  print(nr10)
+# Overall survival by gen_group, truncated at 10 years (120 months); number at risk every 24 months
+# Log-rank p is from the full follow-up (same test as the untruncated plot); only the display is cut at 120 months.
+km_dat <- ca
+km_fit <- survfit(Surv(os_month, os_event2) ~ gen_group, data = km_dat)
+tp10 <- seq(0, 120, by = 24)
+groups <- levels(as.factor(km_dat$gen_group))
+nr10 <- t(sapply(groups, function(grp) summary(survfit(Surv(os_month, os_event2) ~ 1, data = subset(km_dat, gen_group == grp)), times = tp10, extend = TRUE)$n.risk))
+colnames(nr10) <- tp10
+print(nr10)
 
-  pdf(file.path(out_dir, "Figure4B.OS.pdf"), height=5.5, width=5)
-  par(mar = c(10.1,4.1,2.1,2.1))
-  plot(km_fit, col=c("#88A0DC", "#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#8B7D7B"), las=1, xlab = "Time (months)", ylab = "Fraction of survival (%)", main = paste0("Log rank p=", survdiff(Surv(os_month, os_event2) ~ gen_group, data = km_dat)$p), lwd = 1, mark.time = T, xaxt = "n", xlim = c(0, 120))
-  axis(1, at = tp10)
-  legend("topright", legend = groups, col=c("#88A0DC", "#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#8B7D7B"), lwd=1)
+pdf(file.path(out_dir, "Figure4B.OS.pdf"), height=5.5, width=5)
+par(mar = c(10.1,4.1,2.1,2.1))
+plot(km_fit, col=c("#88A0DC", "#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#8B7D7B"), las=1, xlab = "Time (months)", ylab = "Fraction of survival (%)", main = paste0("Log rank p=", survdiff(Surv(os_month, os_event2) ~ gen_group, data = km_dat)$p), lwd = 1, mark.time = T, xaxt = "n", xlim = c(0, 120))
+axis(1, at = tp10)
+legend("topright", legend = groups, col=c("#88A0DC", "#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#8B7D7B"), lwd=1)
 
-  # Add number at risk below plot
-  par(xpd = TRUE)  # allow writing outside margins
-  y_base <- -0.35
-  y_step <- -0.05
+# Add number at risk below plot
+par(xpd = TRUE)  # allow writing outside margins
+y_base <- -0.35
+y_step <- -0.05
 
-  for (i in 1:length(groups)) {
-    text(tp10, y_base + (i - 1) * y_step, labels = nr10[i, ], cex = 0.8)
-    text(-3, y_base + (i - 1) * y_step, labels = groups[i], adj = 1)
-  }
-
-  dev.off()
+for (i in 1:length(groups)) {
+  text(tp10, y_base + (i - 1) * y_step, labels = nr10[i, ], cex = 0.8)
+  text(-3, y_base + (i - 1) * y_step, labels = groups[i], adj = 1)
 }
+
+dev.off()
 
 ## ---- Figure 4C: stage
 # Circle plot for stage information
@@ -216,10 +214,8 @@ draw(ht_list, heatmap_legend_side = "bottom", merge_legends = TRUE)
 dev.off()
 
 ## ---- Figure 4G: multivariable Cox model
-if (has_protected("survival.csv")) {
-  # Forest plot of Cox proportional hazards model for overall survival without histology for genetic group
-  pdf(file.path(out_dir, "Figure4G.cox_OS.pdf"), height=10, width=16, onefile=FALSE)
-  cox <- coxph(Surv(os_month, os_event2) ~ dic_age_dx + SEX + stage_simple + tri_ki67 + dic_fga + dic_wgd + gen_group, data = ca)
-  print(ggforest(cox, data = ca, main = "Overall Survival, by general group"))
-  dev.off()
-}
+# Forest plot of Cox proportional hazards model for overall survival without histology for genetic group
+pdf(file.path(out_dir, "Figure4G.cox_OS.pdf"), height=10, width=16, onefile=FALSE)
+cox <- coxph(Surv(os_month, os_event2) ~ dic_age_dx + SEX + stage_simple + tri_ki67 + dic_fga + dic_wgd + gen_group, data = ca)
+print(ggforest(cox, data = ca, main = "Overall Survival, by general group"))
+dev.off()

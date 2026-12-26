@@ -6,7 +6,7 @@ suppressPackageStartupMessages({
 })
 
 ## ---- Figure 6A: Ki-67
-if (has_protected("survival.csv", "asclc.csv")) {
+if (has_protected("asclc.csv")) {
   # Prepare data for boxplot of Ki-67 index comparing lung carcinoid and ASCLC groups
   df <- read_protected("asclc.csv")
   colnames(df)[1] <- "PATIENT_ID"
@@ -22,7 +22,7 @@ if (has_protected("survival.csv", "asclc.csv")) {
 }
 
 ## ---- Figure 6B: overall survival
-if (has_protected("survival.csv", "asclc.csv")) {
+if (has_protected("asclc.csv")) {
   # Kaplan-Meier survival plot comparing low-grade only vs with high-grade part groups
   fit <- survfit(Surv(os_month, os_event2) ~ group, data = df) # Fit KM model
   time_points <- seq(0, 168, by = 12) # Time points for number at risk
