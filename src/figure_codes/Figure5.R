@@ -49,7 +49,7 @@ for (i in 1:length(groups)) {
 
 dev.off()
 
-## Key numbers to mention
+# Log-rank tests
 print(survdiff(Surv(rfs_month, recurrence) ~ tri_surgki67, data = ca[!is.na(ca$rfs_month) & ca$stage_simple != "IV" & ca$histology != "03_no_resection" & !is.na(ca$tri_surgki67) & ca$tri_surgki67 %in% c("01_lessthan3", "02_between3and10"),]))
 print(survdiff(Surv(rfs_month, recurrence) ~ tri_surgki67, data = ca[!is.na(ca$rfs_month) & ca$stage_simple != "IV" & ca$histology != "03_no_resection" & !is.na(ca$tri_surgki67) & ca$tri_surgki67 %in% c("02_between3and10", "03_morethan10"),]))
 
@@ -97,12 +97,12 @@ for (i in 1:length(groups)) {
 
 dev.off()
 
-## Key numbers to mention
+# Log-rank tests
 print(survdiff(Surv(rfs_month, recurrence) ~ risk_group, data = ca[!is.na(ca$rfs_month) & ca$stage_simple != "IV" & ca$histology != "03_no_resection" & !is.na(ca$risk_group) & ca$risk_group %in% c("0_low_risk", "1_intermediate_risk"),]))
 print(survdiff(Surv(rfs_month, recurrence) ~ risk_group, data = ca[!is.na(ca$rfs_month) & ca$stage_simple != "IV" & ca$histology != "03_no_resection" & !is.na(ca$risk_group) & ca$risk_group %in% c("1_intermediate_risk", "2_high_risk"),]))
 
 ## ---- Figure 5C: RFS, minimal-risk group, stage I-III
-# Plot KM curves for recurrence-free survival by genomic risk group
+# Plot KM curves for recurrence-free survival, minimal-risk group versus others
 fit <- survfit(Surv(rfs_month, recurrence) ~ minimal_risk, data = ca[!is.na(ca$rfs_month) & ca$stage_simple != "IV" & ca$histology != "03_no_resection",]) # Fit KM model
 time_points <- seq(0, 180, by = 60) # Time points for number at risk
 groups <- levels(as.factor(ca$minimal_risk)) # Unique groups
@@ -145,11 +145,11 @@ for (i in 1:length(groups)) {
 
 dev.off()
 
-## Key numbers to mention
+# Log-rank tests
 print(survdiff(Surv(rfs_month, recurrence) ~ minimal_risk, data = ca[!is.na(ca$rfs_month) & ca$stage_simple != "IV" & ca$histology != "03_no_resection",]))
 
 ## ---- Figure 5D: carcinoid-specific survival by Ki-67, stage IV
-# Plot KM curves for carcinoid-free survival by Ki-67 groups in stage IV patients
+# Plot KM curves for carcinoid-specific survival by maximum Ki-67 in stage IV patients
 fit <- survfit(Surv(os_month, dss_event) ~ tri_ki67, data = ca[ca$stage_simple == "IV",]) # Fit KM model
 time_points <- seq(0, 180, by = 60) # Time points for number at risk
 groups <- levels(as.factor(ca$tri_ki67)) # Unique groups
@@ -178,7 +178,7 @@ pdf(file.path(out_dir, "Figure5D.CSS_stageIV_Ki67.pdf"), height=5.5, width=5)
 par(mar = c(10.1,4.1,2.1,2.1))
 plot(fit, col=c("darkblue", "darkgreen", "darkred"), las=1, xlab = "Time (months)", ylab = "Fraction of carcinoid-specific survival (%)", main = paste0("Groups 1 vs 2: p=", round(survdiff(Surv(os_month, dss_event) ~ tri_ki67, data = ca[ca$stage_simple == "IV" & ca$tri_ki67 %in% c("01_lessthan3", "02_between3and10"),])$p, 4), " 2 vs 3: p=", round(survdiff(Surv(os_month, dss_event) ~ tri_ki67, data = ca[ca$stage_simple == "IV" & ca$tri_ki67 %in% c("02_between3and10", "03_morethan10"),])$p, 4)), lwd=1, mark.time = T, xaxt = "n")
 axis(1, at = time_points)
-legend("topright", legend = c("surg Ki-67 < 3%", "3-10%", "> 10%"), lwd = 1, col=c("darkblue", "darkgreen", "darkred"))
+legend("topright", legend = c("Ki-67 < 3%", "3-10%", "> 10%"), lwd = 1, col=c("darkblue", "darkgreen", "darkred"))
 
 # Add number at risk below plot
 par(xpd = TRUE)  # allow writing outside margins
@@ -192,12 +192,12 @@ for (i in 1:length(groups)) {
 
 dev.off()
 
-## Key numbers to mention
+# Log-rank tests
 print(survdiff(Surv(os_month, dss_event) ~ tri_ki67, data = ca[ca$stage_simple == "IV" & ca$tri_ki67 %in% c("01_lessthan3", "02_between3and10"),]))
 print(survdiff(Surv(os_month, dss_event) ~ tri_ki67, data = ca[ca$stage_simple == "IV" & ca$tri_ki67 %in% c("02_between3and10", "03_morethan10"),]))
 
 ## ---- Figure 5E: carcinoid-specific survival by genomic risk group, stage IV
-# Plot KM curves for overall survival by genomic risk group in stage IV patients
+# Plot KM curves for carcinoid-specific survival by genomic risk group in stage IV patients
 fit <- survfit(Surv(os_month, dss_event) ~ risk_group, data = ca[ca$stage_simple == "IV",]) # Fit KM model
 time_points <- seq(0, 180, by = 60) # Time points for number at risk
 groups <- levels(as.factor(ca$risk_group)) # Unique groups
@@ -240,6 +240,6 @@ for (i in 1:length(groups)) {
 
 dev.off()
 
-## Key numbers to mention
+# Log-rank tests
 print(survdiff(Surv(os_month, dss_event) ~ risk_group, data = ca[ca$stage_simple == "IV" & !is.na(ca$risk_group) & ca$risk_group %in% c("0_low_risk", "1_intermediate_risk"),]))
 print(survdiff(Surv(os_month, dss_event) ~ risk_group, data = ca[ca$stage_simple == "IV" & !is.na(ca$risk_group) & ca$risk_group %in% c("1_intermediate_risk", "2_high_risk"),]))

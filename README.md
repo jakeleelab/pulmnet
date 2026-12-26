@@ -7,8 +7,11 @@ This repository contains code supporting the manuscript **Chromothripsis Defines
 
 Citation: to be updated
 
+### Data
+De-identified genomic, basic clinical and survival data are in [data](data), with a description of every table.
+
 ### Figure-related Codes
-For the source code and tutorial for figure-related codes, see [figure_codes](src/figure_codes).
+For the source code and instructions for the figures, see [figure_codes](src/figure_codes).
 
 ### Software and Tools
 `ctx_finder` detects chromothripsis from FACETS copy-number profiles of targeted sequencing panels such as MSK-IMPACT. For the source code, documentation and an example dataset, see [ctx_finder](src/ctx_finder).

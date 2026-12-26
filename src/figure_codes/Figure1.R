@@ -24,7 +24,6 @@ col = c(missense = "#006400", nonsense = "#000000", splice = "#FF34B3", inframe 
         wgd = "#000000", 
         Female = "#CD6889", Male = "#104E8B", 
         typical_carcinoid = "#3D59AB", no_resection = "#E0E0E0", atypical_carcinoid = "#FF9912",
-        tx_naive = "#F5DEB3", hormone_only = "#8B7E66", chemo_xrt_rrt = "#292421", A1 = "#FFF68F", A2 = "#9ACD32", B = "#1E90FF",
         not_available = "#E0E0E0", 
         present = "#292421", absent = "#F5DEB3",
         chromothripsis = "#800080")

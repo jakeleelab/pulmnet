@@ -336,7 +336,7 @@ dev.off()
 ## ---- Supplementary Figure 10D: mitotic count
 # Boxplot of mitotic index by genetic group
 pdf(file.path(out_dir, "SupplementaryFigure10D.mitosis.pdf"), height=4, width=4)
-boxplot(ca$MITOSIS ~ ca$grouporder, frame = F, las = 2, main = paste0("MITOSIS (n=", nrow(ca), ")"), ylab = "MITOSIS", col=c("#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#88A0DC", "#8B7D7B"), names = c("Chromothripsis", "KRAS/NF1", "EIF1AX", "MEN1", "ARID1A-only", "Silent", "Others"), xlab = "", outline = F, boxlwd = 2/3, medlwd = 2/3)
+boxplot(ca$MITOSIS ~ ca$grouporder, frame = F, las = 2, main = paste0("MITOSIS (n=", sum(!is.na(ca$MITOSIS)), ")"), ylab = "MITOSIS", col=c("#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#88A0DC", "#8B7D7B"), names = c("Chromothripsis", "KRAS/NF1", "EIF1AX", "MEN1", "ARID1A-only", "Silent", "Others"), xlab = "", outline = F, boxlwd = 2/3, medlwd = 2/3)
 stripchart(ca$MITOSIS ~ ca$grouporder, pch = 19, col = rgb(0,0,0,.2), method = "jitter", vertical = T, add = T)
 dev.off()
 

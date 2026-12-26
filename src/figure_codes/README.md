@@ -9,7 +9,7 @@ cd src/figure_codes
 Rscript Figure1.R   # PDFs are written to output/
 ```
 
-Each script sources `common.R`, which loads the data and defines the Ki-67, FGA and genomic risk groups. Tested with R 4.3 and ComplexHeatmap 2.18.0, circlize 0.4.18, survival 3.5-7, survminer 0.5.2, pROC 1.19.0.1, Rediscover 0.3.3, GenomicRanges 1.54.1, viridis 0.6.5, MetBrewer 0.2.0 and stringr 1.6.0.
+Each script sources `common.R`, which loads the data and defines the Ki-67, FGA and genomic risk groups. Required R packages and versions are listed in [src](..).
 
 ## Data availability and protected files
 

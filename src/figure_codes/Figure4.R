@@ -90,7 +90,7 @@ dev.off()
 ## ---- Figure 4D: Ki-67
 # Boxplot of Ki-67 index by genetic group
 pdf(file.path(out_dir, "Figure4D.Ki67.pdf"), height=4, width=4)
-boxplot(ca$KI67MAX ~ ca$grouporder, ylim = c(0,60), frame = F, las = 2, main = paste0("Ki-67 index (n=", nrow(ca), ")"), ylab = "Ki-67 index (max %)", col=c("#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#88A0DC", "#8B7D7B"), names = c("Chromothripsis", "KRAS/NF1", "EIF1AX", "MEN1", "ARID1A-only", "Silent", "Others"), xlab = "", outline = F, boxlwd = 2/3, medlwd = 2/3)
+boxplot(ca$KI67MAX ~ ca$grouporder, ylim = c(0,60), frame = F, las = 2, main = paste0("Ki-67 index (n=", sum(!is.na(ca$KI67MAX)), ")"), ylab = "Ki-67 index (max %)", col=c("#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#88A0DC", "#8B7D7B"), names = c("Chromothripsis", "KRAS/NF1", "EIF1AX", "MEN1", "ARID1A-only", "Silent", "Others"), xlab = "", outline = F, boxlwd = 2/3, medlwd = 2/3)
 stripchart(ca$KI67MAX ~ ca$grouporder, pch = 19, col = rgb(0,0,0,.2), method = "jitter", vertical = T, add = T)
 dev.off()
 
@@ -104,7 +104,7 @@ print(t.test(ca$KI67MAX[ca$gen_group %in% c("1_chromothripsis", "6_other")] ~ ca
 ## ---- Figure 4E: fraction of genome altered
 # Boxplot of FGA by genetic group
 pdf(file.path(out_dir, "Figure4E.FGA.pdf"), height=4, width=4)
-boxplot(ca$FGA ~ ca$grouporder, ylim = c(0,1), frame = F, las = 2, main = paste0("FGA (n=", nrow(ca), ")"), ylab = "FGA", col=c("#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#88A0DC", "#8B7D7B"), names = c("Chromothripsis", "KRAS/NF1", "EIF1AX", "MEN1", "ARID1A-only", "Silent", "Others"), xlab = "", outline = F, boxlwd = 2/3, medlwd = 2/3)
+boxplot(ca$FGA ~ ca$grouporder, ylim = c(0,1), frame = F, las = 2, main = paste0("FGA (n=", sum(!is.na(ca$FGA)), ")"), ylab = "FGA", col=c("#800080", "#EE2C2C", "#008000", "#0000FF", "#e78429", "#88A0DC", "#8B7D7B"), names = c("Chromothripsis", "KRAS/NF1", "EIF1AX", "MEN1", "ARID1A-only", "Silent", "Others"), xlab = "", outline = F, boxlwd = 2/3, medlwd = 2/3)
 stripchart(ca$FGA ~ ca$grouporder, pch = 19, col = rgb(0,0,0,.2), method = "jitter", vertical = T, add = T)
 dev.off()
 
